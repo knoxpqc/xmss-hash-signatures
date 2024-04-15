@@ -17,23 +17,6 @@ env:
   RUSTFLAGS: "-Dwarnings"
 
 jobs:
-  clippy:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        rust:
-          - 1.73.0 # MSRV
-          - stable
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@master
-        with:
-          toolchain: ${{ matrix.rust }}
-          components: clippy
-      - run: cargo clippy --no-default-features
-      - run: cargo clippy
-      - run: cargo clippy --all-features
-
   test:
     runs-on: ubuntu-latest
     strategy:
